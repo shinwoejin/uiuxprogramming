@@ -100,6 +100,13 @@
 5. 새로고침 → 신청 내역 유지
 6. 모바일 화면 → 메뉴 열기/닫기, 메뉴 선택 후 자동으로 닫힘
 
+# 11주차 접근성 개선
+- 다크 모드에서 대비가 낮던 안내, 오류, 완료 문구의 글자색을 바꿨다.
+- 진행 단계는 색 외에 밑줄과 aria-current로도 현재 단계를 알 수 있게 했다.
+- 본문 바로가기 링크와 링크 초점 테두리를 추가했다.
+- 훈련 설정에서 다음 단계로 넘어가면 초점이 새 단계 제목으로 이동한다.
+- 오타와 버튼, 안내 문구를 고쳤다.
+
 ## 주소
-배포 주소: https://shinwoejin.github.io/uiuxprogramming/
 깃허브 주소: https://github.com/shinwoejin/uiuxprogramming
+배포 주소: https://shinwoejin.github.io/uiuxprogramming/

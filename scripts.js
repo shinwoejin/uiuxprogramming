@@ -70,8 +70,8 @@ function handleAgreeChange() {
 
     startButton.disabled = !agreed;
     agreeMessage.textContent = agreed
-        ? "훈련 설정을 시작할 수 있습니다"
-        : "동의 후 훈련 설정을 시작할 수 있습니다";
+        ? "훈련 설정을 시작할 수 있습니다."
+        : "동의 후 훈련 설정을 시작할 수 있습니다.";
 
     if (agreed) {
         agreeMessage.classList.add("is-ready");
@@ -140,12 +140,22 @@ const formData = {
     title:"", duration: "5", qna: false, qnaCount: "2"
 }
 
+// 11주차 시작
 function showStep(index) {
     flowSteps.forEach((step, i) => { step.hidden = i !== index; });
     progressItems.forEach((item, i) => {
         item.classList.toggle("is-active", i===index);
+        if (i === index) {
+            item.setAttribute("aria-current", "step");
+        } else {
+            item.removeAttribute("aria-current");
+        }
     });
+    const heading = flowSteps[index].querySelector("h3");
+    heading.setAttribute("tabindex", "-1");
+    heading.focus();
 }
+// 11주차 끝
 
 const recordingDialog = document.querySelector("#recording-dialog");
 const recordingCancel = document.querySelector("#recording-cancel");
@@ -179,7 +189,7 @@ recordingConfirm.addEventListener("click", () => {
 function validateTitle() {
     const value = titleInput.value.trim();
     if(!value) {
-        titleError.textContent = "발표 제목을 입력해 주세요.";
+        titleError.textContent = "X 발표 제목을 입력해 주세요. 한 글자 이상 적어야 다음 단계로 갈 수 있어요.";
         titleInput.classList.add("has-error");
         titleInput.focus();
         return false;
@@ -197,6 +207,7 @@ titleNext.addEventListener("click", () => {
 
 durationRange.addEventListener("input", () => {
     durationValue.value = durationValues[durationRange.value] + "분";
+    durationRange.setAttribute("aria-valuetext", durationValue.value);
 });
 qnaOption.addEventListener("change", () => {
     qnaOptions.hidden = !qnaOption.checked;
@@ -226,6 +237,7 @@ restartButton.addEventListener("click", () => {
     titleInput.classList.remove("has-error");
     durationRange.value = "1";
     durationValue.value = "5분";
+    durationRange.setAttribute("aria-valuetext", "5분");
     qnaOption.checked = false;
     qnaOptions.hidden = true;
     document.querySelector('input[name="qna-count"][value="2"]').checked = true;

@@ -157,7 +157,8 @@ button:hover {
 
 button:focus,
 input:focus,
-textarea:focus {
+textarea:focus,
+a:focus {
     outline: 3px solid #b9b5ff;
     outline-offset: 2px;
 }
@@ -685,6 +686,48 @@ body.dark .history-empty {
     background-color: #2d2e38;
 }
 /* 10주차 끝 */
+
+/* 11주차 시작 */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #ffffff;
+    background-color: #635bff;
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+.training-flow .progress_item.is-active {
+    text-decoration: underline;
+}
+
+body.dark #agreeMessage {
+    color: #292a31;
+}
+
+body.dark #subscribeMessage {
+    color: #f4f4f8;
+}
+
+body.dark #subscribeMessage.is-success,
+body.dark .incident-done {
+    color: #245c3a;
+}
+
+body.dark .training-flow .error-message {
+    color: #ffb3c1;
+}
+
+body.dark .training-flow .progress_item.is-active {
+    color: #b9b5ff;
+}
+/* 11주차 끝 */
 
 @media (max-width: 768px){
     body{

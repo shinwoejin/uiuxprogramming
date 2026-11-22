@@ -19,6 +19,10 @@
     정보 순서 : 서비스 소개 -> 훈련 기능 -> 이용 방법 -> 훈련 소식 받기
     -->
 
+    <!-- 11주차 시작 -->
+    <a href="#main" class="skip-link">본문 바로가기</a>
+    <!-- 11주차 끝 -->
+
     <header>
         <h1>발표 훈련 서비스</h1>
         <p>반복적인 연습으로 발표 불안을 줄이고, 자신감을 기릅니다.</p>
@@ -38,14 +42,14 @@
         <!-- 10주차 끝 -->
     </header>
 
-    <main>
+    <main id="main">
         <section id="about">
             <h2>서비스 소개</h2>
             <h3>안전한 환경에서 반복하는 발표 연습</h3>
 
             <img src="assets/images/service.jpg" alt="가상 청중 앞에서 발표를 연습하는 사용자">
 
-            <P> 가상 청중 앞에서 발표를 연습할 수 있는 안전환 환경을 제공합니다.</P>
+            <p>가상 청중 앞에서 발표를 연습할 수 있는 안전한 환경을 제공합니다.</p>
             <p> 연습이 끝나면 발표 결과를 확인하고 개선할 부분을 파악할 수 있습니다.</p>
         </section>
         
@@ -93,7 +97,7 @@
                 role="tabpanel"
                 aria-labelledby="tab-practice">
                 <h3>단계별 발표 연습</h3>
-                <p>발표를 상황을 선택하고 단계별로 나누어 연습할 수 있습니다.</p>
+                <p>발표 상황을 선택하고 단계별로 나누어 연습할 수 있습니다.</p>
             </div>
 
             <div
@@ -124,7 +128,7 @@
                 <li>원하는 발표 주제를 선택합니다.</li>
                 <li>단계별 발표 연습을 시작합니다.</li>
                 <li>가상 청중 앞에서 발표를 연습합니다.</li>
-                <li>AI 제공하는 피드백을 확인하고 개선합니다.</li>
+                <li>AI가 제공하는 피드백을 확인하고 개선합니다.</li>
             </ol>
         </section>
 
@@ -134,7 +138,7 @@
             <div class="event-grid">
                 <article class="event-card">
                     <h3>화면 테마</h3>
-                    <button id="themeButton" type="button">다크 테마 바꾸기</button>
+                    <button id="themeButton" type="button">다크 테마로 바꾸기</button>
                 </article>
 
                 <article class="event-card">
@@ -151,7 +155,7 @@
                         발표 분석을 위한 녹음 활용에 동의합니다.
                     </label>
                     <p id="agreeMessage" aria-live="polite">
-                        동의 후 훈련을 시작할 수 있습니다.
+                        동의 후 훈련 설정을 시작할 수 있습니다.
                     </p>
                     <button id="startButton" type="button" disabled>
                         훈련 설정 시작하기
@@ -188,7 +192,7 @@
             <section class="step" data-step="2" hidden>
                 <h3>훈련 조건을 선택해 주세요.</h3>
                 <label for="duration-range">발표 시간</label>
-                <input id="duration-range" type="range" min="0" max="2" step="1" value="1">
+                <input id="duration-range" type="range" min="0" max="2" step="1" value="1" aria-valuetext="5분">
                 <output id="duration-value" for="duration-range">5분</output>
                 <label><input type="checkbox" id="qna-option">질의응답 포함</label>
                 <fieldset id="qna-options" hidden>
