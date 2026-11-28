@@ -811,6 +811,14 @@ body.dark .accordion-panel {
 body.dark #apply-form .choice.is-full {
     color: #c9c9d6;
 }
+
+.accordion-button[aria-expanded="true"]:hover {
+    background-color: #4b43db;
+}
+
+.accordion-button:focus {
+    outline-offset: -4px;
+}
 /* 12주차 끝 */
 
 @media (max-width: 768px){
