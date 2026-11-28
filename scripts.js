@@ -70,8 +70,8 @@ function handleAgreeChange() {
 
     startButton.disabled = !agreed;
     agreeMessage.textContent = agreed
-        ? "훈련 설정을 시작할 수 있습니다."
-        : "동의 후 훈련 설정을 시작할 수 있습니다.";
+        ? "발표 준비를 시작할 수 있습니다."
+        : "동의 후 발표 준비를 시작할 수 있습니다.";
 
     if (agreed) {
         agreeMessage.classList.add("is-ready");
@@ -591,3 +591,19 @@ historyClear.addEventListener("click", function () {
 
 renderHistory();
 // 10주차 끝
+
+// 12주차 시작
+function toggleAccordion(button) {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", !isOpen);
+    panel.hidden = isOpen;
+}
+
+document.querySelectorAll(".accordion-button").forEach(function (button) {
+    button.addEventListener("click", function () {
+        toggleAccordion(button);
+    });
+});
+// 12주차 끝

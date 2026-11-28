@@ -729,6 +729,90 @@ body.dark .training-flow .progress_item.is-active {
 }
 /* 11주차 끝 */
 
+
+/* 12주차 시작 */
+.accordion {
+    overflow: hidden;
+    border: 1px solid #deddea;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.accordion h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.accordion-button {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 0;
+    border-bottom: 1px solid #deddea;
+    color: #292a31;
+    background-color: #ffffff;
+    text-align: left;
+    font-weight: 700;
+}
+
+.accordion-button:hover {
+    color: #ffffff;
+}
+
+.accordion-button::after {
+    content: "열기";
+    flex: none;
+    color: #635bff;
+    font-size: 15px;
+}
+
+.accordion-button:hover::after {
+    color: #ffffff;
+}
+
+.accordion-button[aria-expanded="true"] {
+    background-color: #f4f3ff;
+}
+
+.accordion-button[aria-expanded="true"]::after {
+    content: "닫기";
+}
+
+.accordion-panel {
+    padding: 4px 20px 12px;
+    border-bottom: 1px solid #deddea;
+}
+
+#apply-form .choice.is-full {
+    color: #6b6b78;
+}
+
+body.dark .accordion,
+body.dark .accordion-button {
+    color: #f4f4f8;
+    background-color: #50515f;
+    border-color: #2d2e38;
+}
+
+body.dark .accordion-button[aria-expanded="true"] {
+    background-color: #2d2e38;
+}
+
+body.dark .accordion-button::after {
+    color: #b9b5ff;
+}
+
+body.dark .accordion-panel {
+    border-color: #2d2e38;
+}
+
+body.dark #apply-form .choice.is-full {
+    color: #c9c9d6;
+}
+/* 12주차 끝 */
+
 @media (max-width: 768px){
     body{
         font-size: 16px;
