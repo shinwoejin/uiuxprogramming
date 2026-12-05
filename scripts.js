@@ -140,9 +140,12 @@ const formData = {
     title:"", duration: "5", qna: false, qnaCount: "2"
 }
 
+let currentStep = 0;
+
 // 11주차 시작
 function showStep(index) {
     flowSteps.forEach((step, i) => { step.hidden = i !== index; });
+    currentStep = index;
     progressItems.forEach((item, i) => {
         item.classList.toggle("is-active", i===index);
         if (i === index) {
@@ -607,3 +610,72 @@ document.querySelectorAll(".accordion-button").forEach(function (button) {
     });
 });
 // 12주차 끝
+
+// 13주차 시작
+const draftNotice = document.querySelector("#draft-notice");
+const draftReset = document.querySelector("#draft-reset");
+
+function saveDraft() {
+    const count = document.querySelector('input[name="qna-count"]:checked');
+    const draft = {
+        step: currentStep,
+        title: titleInput.value,
+        duration: durationRange.value,
+        qna: qnaOption.checked,
+        qnaCount: count.value
+    };
+    sessionStorage.setItem("prepDraft", JSON.stringify(draft));
+}
+
+function clearDraft() {
+    sessionStorage.removeItem("prepDraft");
+    draftNotice.hidden = true;
+}
+
+function loadDraft() {
+    const draft = JSON.parse(sessionStorage.getItem("prepDraft"));
+    if (!draft) {
+        return;
+    }
+
+    agreeCheck.checked = true;
+    handleAgreeChange();
+    traingFlow.hidden = false;
+
+    titleInput.value = draft.title;
+    formData.title = draft.title.trim();
+    durationRange.value = draft.duration;
+    durationValue.value = durationValues[draft.duration] + "분";
+    durationRange.setAttribute("aria-valuetext", durationValue.value);
+    qnaOption.checked = draft.qna;
+    qnaOptions.hidden = !draft.qna;
+    document.querySelector('input[name="qna-count"][value="' + draft.qnaCount + '"]').checked = true;
+
+    draftNotice.hidden = false;
+
+    if (draft.step === 2) {
+        optionNext.click();
+    } else {
+        showStep(draft.step);
+    }
+}
+
+traingFlow.addEventListener("input", saveDraft);
+traingFlow.addEventListener("change", saveDraft);
+recordingConfirm.addEventListener("click", saveDraft);
+titleNext.addEventListener("click", saveDraft);
+optionPrev.addEventListener("click", saveDraft);
+optionNext.addEventListener("click", saveDraft);
+summaryPrev.addEventListener("click", saveDraft);
+
+finishButton.addEventListener("click", clearDraft);
+restartButton.addEventListener("click", clearDraft);
+recordingCancel.addEventListener("click", clearDraft);
+recordingDialog.addEventListener("cancel", clearDraft);
+draftReset.addEventListener("click", function () {
+    restartButton.click();
+});
+
+loadDraft();
+// 13주차 끝
+

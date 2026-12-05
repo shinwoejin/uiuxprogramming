@@ -821,6 +821,40 @@ body.dark #apply-form .choice.is-full {
 }
 /* 12주차 끝 */
 
+/* 13주차 시작 */
+.draft-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 12px 16px;
+    border: 1px solid #635bff;
+    border-radius: 10px;
+    background-color: #f4f3ff;
+}
+
+.draft-notice[hidden] {
+    display: none;
+}
+
+.draft-notice p {
+    margin: 0;
+    color: #292a31;
+    font-weight: 700;
+}
+
+body.dark .draft-notice {
+    background-color: #2d2e38;
+    border-color: #b9b5ff;
+}
+
+body.dark .draft-notice p {
+    color: #f4f4f8;
+}
+/* 13주차 끝 */
+
 @media (max-width: 768px){
     body{
         font-size: 16px;
