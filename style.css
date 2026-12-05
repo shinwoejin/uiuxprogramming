@@ -159,7 +159,7 @@ button:focus,
 input:focus,
 textarea:focus,
 a:focus {
-    outline: 3px solid #b9b5ff;
+    outline: 3px solid #4b43db;
     outline-offset: 2px;
 }
 
@@ -852,6 +852,13 @@ body.dark .draft-notice {
 
 body.dark .draft-notice p {
     color: #f4f4f8;
+}
+
+body.dark button:focus,
+body.dark input:focus,
+body.dark textarea:focus,
+body.dark a:focus {
+    outline-color: #b9b5ff;
 }
 /* 13주차 끝 */
 
