@@ -277,7 +277,7 @@ body.dark .subscribe-card {
 .tab.is-active {
     color: #635bff;
     background-color: #ffffff;
-    border-color: 1px solid #635bff;
+    border-color: #635bff;
     border-bottom: 4px solid currentColor;
     font-weight: 700;
 }
@@ -301,11 +301,6 @@ body.dark .tab {
 
 body.dark .tab.is-active {
     color: #b9b5ff;
-    border-color: #b8b5ff;
-}
-
-body.dark .tab {
-    color: #b8b5ff;
     border-color: #b8b5ff;
 }
 
@@ -861,6 +856,29 @@ body.dark a:focus {
     outline-color: #b9b5ff;
 }
 /* 13주차 끝 */
+
+/* 14주차 시작 */
+.theme-button {
+    color: #635bff;
+    background-color: #ffffff;
+    border: 1px solid #635bff;
+}
+
+.theme-button:hover {
+    color: #ffffff;
+}
+
+body.dark .theme-button {
+    color: #b9b5ff;
+    background-color: #2d2e38;
+    border-color: #b9b5ff;
+}
+
+body.dark .theme-button:hover {
+    color: #ffffff;
+    background-color: #4b43db;
+}
+/* 14주차 끝 */
 
 @media (max-width: 768px){
     body{
